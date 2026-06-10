@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# wrangler local cache + dev secrets
+.wrangler/
+.dev.vars
+
+# environment / secrets
+.env
+.env.local
+*.local
+
+# editor + OS noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# logs
+*.log
+logs/

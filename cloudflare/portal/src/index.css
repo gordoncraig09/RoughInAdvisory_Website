@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/* =============================================================================
+ * Conduit client portal — design tokens
+ *
+ * Mirrors `client/src/index.css` so the portal feels like a polished
+ * read-only twin of the main app. Tokens are LOCKED — match values 1:1.
+ *
+ * Dropped from the main client's tokens: rich-editor styles (no editing
+ * here), drag-handle styles (no reordering here). Everything else carries
+ * over.
+ * ============================================================================= */
+@theme {
+  /* Surfaces */
+  --color-bg: #ede5d3;
+  --color-surface: #faf5e8;
+  --color-surface-2: #e6dec9;
+
+  /* Text */
+  --color-ink: #1c2638;
+  --color-ink-2: #4a5568;
+  --color-ink-3: #8b97a8;
+
+  /* Borders */
+  --color-border: #d8cdb4;
+  --color-border-strong: #beb094;
+
+  /* Navy chrome (top bar + dark surfaces) */
+  --color-navy: #1c2638;
+  --color-navy-soft: #2a3349;
+  --color-navy-line: #3d4865;
+
+  /* Orange accent — RARE: only primary actions & published indicators */
+  --color-accent: #e85d04;
+  --color-accent-soft: #fdedd9;
+  --color-accent-hover: #c2410c;
+
+  /* Status semantics */
+  --color-success: #15803d;
+  --color-success-soft: #e8f5e9;
+  --color-warning: #b45309;
+  --color-warning-soft: #fdf3df;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fbe9e9;
+  --color-info: #1d4ed8;
+
+  /* Typography */
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-serif: "IBM Plex Serif", serif;
+}
+
+/* =============================================================================
+ * Base — paper feel, navy text, antialiased.
+ * ============================================================================= */
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Tabular numerals — for dates, dollars, percents, IDs. */
+.num {
+  font-family: var(--font-mono);
+  font-feature-settings: "tnum";
+}
+
+/* Small all-caps mono labels — section eyebrows */
+.label-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-2);
+}
+
+/* Published-indicator dot — orange dot with halo. Use sparingly. */
+.pub-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(232, 93, 4, 0.18);
+}
+
+/* Heading tokens used in published_summary / published_notes content that
+   originated in the Conduit Notes editor (D-044 token grammar). The portal
+   renders the canonical tokens identically to the main app. */
+.published-content h2 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0.5em 0 0.5em 0;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+.published-content h2.hdr-red    { color: var(--color-danger); }
+.published-content h2.hdr-amber  { color: var(--color-warning); }
+.published-content h2.hdr-green  { color: var(--color-success); }
+.published-content strong,
+.published-content b              { font-weight: 700; }
+.published-content p              { margin: 0 0 0.75em 0; }
+.published-content p:last-child   { margin-bottom: 0; }

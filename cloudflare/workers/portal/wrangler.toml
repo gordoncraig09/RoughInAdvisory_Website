@@ -1,0 +1,51 @@
+# wrangler.toml — Cloudflare Worker configuration for Conduit's client portal
+# API. Build E.7.3.a (D-081, D-082).
+#
+# Deploy:
+#   wrangler login                                 # one-time, interactive
+#   wrangler secret put PORTAL_COOKIE_SECRET       # paste a long random string
+#   wrangler deploy
+#
+# Local dev:
+#   wrangler dev --local                           # local Miniflare, fake D1
+#   wrangler dev --remote                          # hit the real D1 (need login)
+#
+# Inspect:
+#   wrangler tail                                  # live request log
+
+name = "conduit-portal-api"
+main = "src/index.js"
+compatibility_date = "2026-05-01"
+# nodejs_compat exposes Node's `crypto` polyfill so bcryptjs's internal
+# fallback path works without extra plumbing. We still use Web Crypto for
+# the cookie HMAC (smaller, native to Workers).
+compatibility_flags = ["nodejs_compat"]
+
+# D1 binding — the published subset DB. The Worker reads via env.DB.
+# This MUST match what `cloudPublisher.js` writes into; both reference the
+# same D1 database UUID (the one stamped on `app_settings.cloud_publish_database_id`
+# in the live local DB).
+[[d1_databases]]
+binding = "DB"
+database_name = "conduit-published"
+database_id = "e9af1adf-7bb4-4fa2-97e3-74c915243c9e"
+
+# R2 binding — client photo uploads (E.7.4). The Worker writes objects via
+# env.PHOTOS. No access keys needed inside the Worker; the binding handles
+# auth automatically. Conduit's pull side uses S3-compat REST with the keys
+# from app_settings.cloud_storage_*.
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "conduit-photos"
+
+# CORS — the portal frontend at projects.roughinadvisory.com hits this Worker
+# from the same origin once Pages routes are wired (E.7.3.c). Until then,
+# `wrangler dev` runs at localhost:8787 and the portal at localhost:5174,
+# so dev needs CORS open for those.
+[vars]
+ALLOWED_ORIGINS = "https://projects.roughinadvisory.com,http://localhost:5174,http://localhost:8787"
+COOKIE_DOMAIN = "projects.roughinadvisory.com"
+COOKIE_TTL_HOURS = "24"
+
+# PORTAL_COOKIE_SECRET is set via `wrangler secret put PORTAL_COOKIE_SECRET`
+# and read at runtime as env.PORTAL_COOKIE_SECRET. Never committed.

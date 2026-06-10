@@ -1,0 +1,18 @@
+{
+  "name": "conduit-portal-api",
+  "version": "0.1.0",
+  "description": "Cloudflare Worker that serves Conduit's read-only client portal API. Reads from D1 (the published-subset DB), enforces per-project PIN auth via bcrypt + HMAC-signed session cookie. Build E.7.3.a.",
+  "private": true,
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
